@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Letterhead Generator</title>
+    <title>Company Letterhead Generator</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -506,8 +506,8 @@
 <body>
     <div class="container">
         <header>
-            <h1>Custom Letterhead Generator</h1>
-            <p>Create Professional Letterheads for Any Company</p>
+            <h1>Company Letterhead Generator</h1>
+            <p>Create Custom Professional Letterhead for Any Company</p>
         </header>
         
         <div class="main-content">
@@ -516,7 +516,7 @@
                 
                 <div class="logo-upload-container">
                     <div class="logo-preview" id="logoPreview">
-                        <div style="color: #999; font-size: 0.9rem;">No logo uploaded</div>
+                        <img src="https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg" alt="Company Logo">
                     </div>
                     <div>
                         <label for="logoFile" class="logo-upload-btn">
@@ -528,42 +528,42 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="companyNameAr">Company Name (Arabic) - Optional</label>
-                    <input type="text" id="companyNameAr" placeholder="اسم الشركة">
+                    <label for="companyNameAr">Company Name (Arabic)</label>
+                    <input type="text" id="companyNameAr" placeholder="اسم الشركة" value="دائرة الضيافة">
                 </div>
                 
                 <div class="form-group">
                     <label for="companyNameEn">Company Name (English)</label>
-                    <input type="text" id="companyNameEn" placeholder="Company Name">
+                    <input type="text" id="companyNameEn" placeholder="Company Name" value="Dairat Al Diyaafah">
                 </div>
                 
                 <div class="form-group">
-                    <label for="companyTagline">Company Tagline (Optional)</label>
-                    <input type="text" id="companyTagline" placeholder="Company slogan or tagline">
+                    <label for="companyTagline">Company Tagline</label>
+                    <input type="text" id="companyTagline" placeholder="Company slogan or tagline" value="Hospitality Excellence Since 2010">
                 </div>
                 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="companyAddress">Company Address</label>
-                        <input type="text" id="companyAddress" placeholder="Company address">
+                        <input type="text" id="companyAddress" placeholder="Company address" value="123 Hospitality Street, Riyadh, Saudi Arabia">
                     </div>
                 </div>
                 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="companyPhone">Phone Number</label>
-                        <input type="text" id="companyPhone" placeholder="Phone number">
+                        <input type="text" id="companyPhone" placeholder="Phone number" value="+966 11 123 4567">
                     </div>
                     <div class="form-group">
                         <label for="companyEmail">Email Address</label>
-                        <input type="email" id="companyEmail" placeholder="Email address">
+                        <input type="email" id="companyEmail" placeholder="Email address" value="info@dairataldiyaafah.com">
                     </div>
                 </div>
                 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="companyWebsite">Website (Optional)</label>
-                        <input type="text" id="companyWebsite" placeholder="Website URL">
+                        <input type="text" id="companyWebsite" placeholder="Website URL" value="www.dairataldiyaafah.com">
                     </div>
                 </div>
                 
@@ -579,7 +579,7 @@
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="recipientNameAr">Recipient Name (Arabic) - Optional</label>
+                        <label for="recipientNameAr">Recipient Name (Arabic)</label>
                         <input type="text" id="recipientNameAr" placeholder="اسم المستلم">
                     </div>
                     <div class="form-group">
@@ -611,7 +611,7 @@
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="letterSubjectAr">Subject (Arabic) - Optional</label>
+                        <label for="letterSubjectAr">Subject (Arabic)</label>
                         <input type="text" id="letterSubjectAr" placeholder="موضوع الرسالة">
                     </div>
                     <div class="form-group">
@@ -630,12 +630,24 @@
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="letterContentAr">Letter Content (Arabic) - Optional</label>
-                        <textarea id="letterContentAr" placeholder="محتوى الرسالة باللغة العربية"></textarea>
+                        <label for="letterContentAr">Letter Content (Arabic)</label>
+                        <textarea id="letterContentAr" placeholder="محتوى الرسالة باللغة العربية">السيد/ السيدة المحترم/ المحترمة،
+
+نحن نؤكد لكم استلام استفساركم وسنقوم بالرد خلال 3-5 أيام عمل.
+
+نقدر اهتمامكم بشركتنا ونتطلع لخدمة احتياجاتكم.
+
+بكل الاحترام،</textarea>
                     </div>
                     <div class="form-group">
                         <label for="letterContentEn">Letter Content (English)</label>
-                        <textarea id="letterContentEn" placeholder="Letter content in English"></textarea>
+                        <textarea id="letterContentEn" placeholder="Letter content in English">Dear Sir/Madam,
+
+This letter is to inform you that we have received your inquiry and will respond within 3-5 business days.
+
+We appreciate your interest in our company and look forward to serving your needs.
+
+Sincerely,</textarea>
                     </div>
                 </div>
                 
@@ -649,23 +661,23 @@
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="signatoryNameAr">Signatory Name (Arabic) - Optional</label>
-                        <input type="text" id="signatoryNameAr" placeholder="اسم الموقع">
+                        <label for="signatoryNameAr">Signatory Name (Arabic)</label>
+                        <input type="text" id="signatoryNameAr" placeholder="اسم الموقع" value="المدير">
                     </div>
                     <div class="form-group">
                         <label for="signatoryNameEn">Signatory Name (English)</label>
-                        <input type="text" id="signatoryNameEn" placeholder="Signatory Name">
+                        <input type="text" id="signatoryNameEn" placeholder="Signatory Name" value="Manager">
                     </div>
                 </div>
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="signatoryTitleAr">Signatory Title (Arabic) - Optional</label>
-                        <input type="text" id="signatoryTitleAr" placeholder="المنصب">
+                        <label for="signatoryTitleAr">Signatory Title (Arabic)</label>
+                        <input type="text" id="signatoryTitleAr" placeholder="المنصب" value="الإدارة العامة">
                     </div>
                     <div class="form-group">
                         <label for="signatoryTitleEn">Signatory Title (English)</label>
-                        <input type="text" id="signatoryTitleEn" placeholder="Signatory Title">
+                        <input type="text" id="signatoryTitleEn" placeholder="Signatory Title" value="General Management">
                     </div>
                 </div>
                 
@@ -681,58 +693,57 @@
                 <div class="instructions">
                     <h3>How to Use</h3>
                     <ul>
-                        <li><strong>Upload Company Logo</strong>: Click the upload button to add your company logo</li>
-                        <li><strong>Fill Company Details</strong>: Enter company name, address, phone, email</li>
-                        <li><strong>Customize Letter</strong>: Add recipient, subject, and letter content</li>
-                        <li><strong>Toggle Sections</strong>: Use switches to include/exclude sections</li>
-                        <li><strong>Update Preview</strong>: Click to see your custom letterhead</li>
-                        <li><strong>Generate PDF</strong>: Click to create a PDF file</li>
+                        <li>Upload your company logo (click the upload button)</li>
+                        <li>Fill in your company details (name, address, phone, email)</li>
+                        <li>Use toggle switches to include/exclude sections from the letterhead</li>
+                        <li>Fill in both Arabic and English fields as needed</li>
+                        <li>Click "Update Preview" to see changes</li>
+                        <li>Use "Generate PDF" to create a PDF file</li>
                     </ul>
                 </div>
             </div>
             
             <div class="letterhead-preview">
                 <h2 class="section-title">Letterhead Preview (A4 Size)</h2>
-                <p>This preview shows how the letterhead will look when printed.</p>
+                <p>This preview shows how the letterhead will look when printed. The company logo is displayed beside the company name.</p>
                 
                 <div class="preview-container">
                     <div class="letterhead" id="letterheadPreview">
                         <div class="letterhead-content">
                             <div class="letterhead-header">
                                 <div class="company-logo">
-                                    <img id="previewLogo" style="display: none;">
-                                    <div id="noLogoPlaceholder" style="color: #999; font-size: 0.9rem;">No logo uploaded</div>
+                                    <img src="https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg" alt="Company Logo" id="previewLogo">
                                 </div>
                                 <div class="company-name-container">
-                                    <div class="company-name-arabic" id="previewCompanyNameAr"></div>
-                                    <div class="company-name-english" id="previewCompanyNameEn">[Company Name]</div>
-                                    <div class="company-tagline" id="previewTagline"></div>
+                                    <div class="company-name-arabic" id="previewCompanyNameAr">دائرة الضيافة</div>
+                                    <div class="company-name-english" id="previewCompanyNameEn">Dairat Al Diyaafah</div>
+                                    <div class="company-tagline" id="previewTagline">Hospitality Excellence Since 2010</div>
                                 </div>
                             </div>
                             
                             <div class="letterhead-body">
                                 <div id="previewRecipient" class="field-container">
-                                    <div class="field-label">To:</div>
+                                    <div class="field-label">To / إلى:</div>
                                     <div class="field-value">[Recipient Name]</div>
                                 </div>
                                 
                                 <div id="previewDate" class="field-container">
-                                    <div class="field-label">Date:</div>
+                                    <div class="field-label">Date / التاريخ:</div>
                                     <div class="field-value">[Date]</div>
                                 </div>
                                 
                                 <div id="previewSubject" class="field-container">
-                                    <div class="field-label">Subject:</div>
+                                    <div class="field-label">Subject / الموضوع:</div>
                                     <div class="field-value">[Letter Subject]</div>
                                 </div>
                                 
                                 <div id="previewContent" class="field-container">
-                                    <div class="field-label">Letter Content:</div>
+                                    <div class="field-label">Letter Content / محتوى الرسالة:</div>
                                     <div class="field-value">[Letter content will appear here]</div>
                                 </div>
                                 
                                 <div id="previewSignatory" class="field-container" style="margin-top: 60px;">
-                                    <div class="field-label">Sincerely,</div>
+                                    <div class="field-label">Sincerely / بكل الاحترام,</div>
                                     <div class="field-value"><strong>[Signatory Name]</strong></div>
                                     <div class="field-value">[Signatory Title]</div>
                                 </div>
@@ -741,16 +752,16 @@
                             <div class="letterhead-footer">
                                 <div class="footer-row">
                                     <div id="previewAddress">
-                                        <strong>Address:</strong> [Company Address]
+                                        <strong>Address / العنوان:</strong> 123 Hospitality Street, Riyadh, Saudi Arabia
                                     </div>
                                     <div id="previewPhone">
-                                        <strong>Phone:</strong> [Phone Number]
+                                        <strong>Phone / الهاتف:</strong> +966 11 123 4567
                                     </div>
                                     <div id="previewEmail">
-                                        <strong>Email:</strong> [Email Address]
+                                        <strong>Email / البريد الإلكتروني:</strong> info@dairataldiyaafah.com
                                     </div>
                                     <div id="previewWebsite" class="hidden">
-                                        <strong>Website:</strong> [Website URL]
+                                        <strong>Website / الموقع:</strong> www.dairataldiyaafah.com
                                     </div>
                                 </div>
                             </div>
@@ -770,7 +781,7 @@
         document.getElementById('letterDate').value = formattedDate;
         
         // Store company logo
-        let companyLogoUrl = '';
+        let companyLogoUrl = 'https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg';
         
         // Handle logo upload
         document.getElementById('logoFile').addEventListener('change', function(e) {
@@ -780,8 +791,6 @@
                 reader.onload = function(e) {
                     companyLogoUrl = e.target.result;
                     document.getElementById('previewLogo').src = companyLogoUrl;
-                    document.getElementById('previewLogo').style.display = 'block';
-                    document.getElementById('noLogoPlaceholder').style.display = 'none';
                     updatePreview();
                 };
                 reader.readAsDataURL(file);
@@ -811,59 +820,20 @@
             const companyWebsite = document.getElementById('companyWebsite').value || '';
             
             // Update company details in preview
-            const previewCompanyNameAr = document.getElementById('previewCompanyNameAr');
-            const previewCompanyNameEn = document.getElementById('previewCompanyNameEn');
-            const previewTagline = document.getElementById('previewTagline');
-            
-            if (companyNameAr) {
-                previewCompanyNameAr.textContent = companyNameAr;
-                previewCompanyNameAr.style.display = 'block';
-            } else {
-                previewCompanyNameAr.style.display = 'none';
-            }
-            
-            if (companyNameEn) {
-                previewCompanyNameEn.textContent = companyNameEn;
-                previewCompanyNameEn.style.display = 'block';
-            } else {
-                previewCompanyNameEn.textContent = '[Company Name]';
-                previewCompanyNameEn.style.display = 'block';
-            }
-            
-            if (companyTagline) {
-                previewTagline.textContent = companyTagline;
-                previewTagline.style.display = 'block';
-            } else {
-                previewTagline.style.display = 'none';
-            }
-            
-            // Update logo
-            if (companyLogoUrl) {
-                document.getElementById('previewLogo').src = companyLogoUrl;
-                document.getElementById('previewLogo').style.display = 'block';
-                document.getElementById('noLogoPlaceholder').style.display = 'none';
-            } else {
-                document.getElementById('previewLogo').style.display = 'none';
-                document.getElementById('noLogoPlaceholder').style.display = 'block';
-            }
+            document.getElementById('previewCompanyNameAr').textContent = companyNameAr || '[Company Name Arabic]';
+            document.getElementById('previewCompanyNameEn').textContent = companyNameEn || '[Company Name English]';
+            document.getElementById('previewTagline').textContent = companyTagline || '[Company Tagline]';
+            document.getElementById('previewLogo').src = companyLogoUrl;
             
             // Update footer details
-            document.getElementById('previewAddress').innerHTML = companyAddress ? 
-                `<strong>Address:</strong> ${companyAddress}` : 
-                `<strong>Address:</strong> [Company Address]`;
-            
-            document.getElementById('previewPhone').innerHTML = companyPhone ? 
-                `<strong>Phone:</strong> ${companyPhone}` : 
-                `<strong>Phone:</strong> [Phone Number]`;
-            
-            document.getElementById('previewEmail').innerHTML = companyEmail ? 
-                `<strong>Email:</strong> ${companyEmail}` : 
-                `<strong>Email:</strong> [Email Address]`;
+            document.getElementById('previewAddress').innerHTML = `<strong>Address / العنوان:</strong> ${companyAddress || '[Company Address]'}`;
+            document.getElementById('previewPhone').innerHTML = `<strong>Phone / الهاتف:</strong> ${companyPhone || '[Phone Number]'}`;
+            document.getElementById('previewEmail').innerHTML = `<strong>Email / البريد الإلكتروني:</strong> ${companyEmail || '[Email Address]'}`;
             
             const websiteElement = document.getElementById('previewWebsite');
             if (companyWebsite) {
                 websiteElement.classList.remove('hidden');
-                websiteElement.innerHTML = `<strong>Website:</strong> ${companyWebsite}`;
+                websiteElement.innerHTML = `<strong>Website / الموقع:</strong> ${companyWebsite}`;
             } else {
                 websiteElement.classList.add('hidden');
             }
@@ -901,8 +871,7 @@
                 const recipientText = [];
                 if (recipientAr) recipientText.push(recipientAr);
                 if (recipientEn) recipientText.push(recipientEn);
-                document.querySelector('#previewRecipient .field-value').textContent = recipientText.join(recipientAr && recipientEn ? ' / ' : '');
-                document.querySelector('#previewRecipient .field-label').textContent = recipientAr && recipientEn ? 'To / إلى:' : 'To:';
+                document.querySelector('#previewRecipient .field-value').textContent = recipientText.join(' / ');
             } else {
                 recipientContainer.classList.add('hidden');
             }
@@ -912,7 +881,6 @@
             if (toggleStates.date && date) {
                 dateContainer.classList.remove('hidden');
                 document.querySelector('#previewDate .field-value').textContent = date;
-                document.querySelector('#previewDate .field-label').textContent = 'Date:';
             } else {
                 dateContainer.classList.add('hidden');
             }
@@ -924,8 +892,7 @@
                 const subjectText = [];
                 if (subjectAr) subjectText.push(subjectAr);
                 if (subjectEn) subjectText.push(subjectEn);
-                document.querySelector('#previewSubject .field-value').textContent = subjectText.join(subjectAr && subjectEn ? ' / ' : '');
-                document.querySelector('#previewSubject .field-label').textContent = subjectAr && subjectEn ? 'Subject / الموضوع:' : 'Subject:';
+                document.querySelector('#previewSubject .field-value').textContent = subjectText.join(' / ');
             } else {
                 subjectContainer.classList.add('hidden');
             }
@@ -937,13 +904,10 @@
                 let contentText = '';
                 if (contentAr && contentEn) {
                     contentText = `<div dir="rtl" style="text-align: right; margin-bottom: 20px;">${contentAr.replace(/\n/g, '<br>')}</div><div>${contentEn.replace(/\n/g, '<br>')}</div>`;
-                    document.querySelector('#previewContent .field-label').textContent = 'Letter Content / محتوى الرسالة:';
                 } else if (contentAr) {
                     contentText = `<div dir="rtl" style="text-align: right;">${contentAr.replace(/\n/g, '<br>')}</div>`;
-                    document.querySelector('#previewContent .field-label').textContent = 'محتوى الرسالة:';
                 } else if (contentEn) {
                     contentText = `<div>${contentEn.replace(/\n/g, '<br>')}</div>`;
-                    document.querySelector('#previewContent .field-label').textContent = 'Letter Content:';
                 }
                 document.querySelector('#previewContent .field-value').innerHTML = contentText;
             } else {
@@ -966,10 +930,8 @@
                 const nameElement = document.querySelector('#previewSignatory .field-value:nth-of-type(1)');
                 const titleElement = document.querySelector('#previewSignatory .field-value:nth-of-type(2)');
                 
-                if (nameElement) nameElement.innerHTML = `<strong>${signatoryNameText.join(signatoryNameAr && signatoryNameEn ? ' / ' : '')}</strong>`;
-                if (titleElement) titleElement.textContent = signatoryTitleText.join(signatoryTitleAr && signatoryTitleEn ? ' / ' : '');
-                
-                document.querySelector('#previewSignatory .field-label').textContent = signatoryNameAr || signatoryTitleAr ? 'Sincerely / بكل الاحترام,' : 'Sincerely,';
+                if (nameElement) nameElement.innerHTML = `<strong>${signatoryNameText.join(' / ')}</strong>`;
+                if (titleElement) titleElement.textContent = signatoryTitleText.join(' / ');
             } else {
                 signatoryContainer.classList.add('hidden');
             }
@@ -998,27 +960,25 @@
             clone.style.padding = '2.5cm 2cm';
             clone.style.position = 'relative';
             
-            // Add watermark style if logo exists
+            // Add watermark style for the logo (as background watermark)
             const watermarkStyle = document.createElement('style');
-            if (companyLogoUrl) {
-                watermarkStyle.textContent = `
-                    .letterhead::before {
-                        content: "";
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 100%;
-                        background-image: url('${companyLogoUrl}');
-                        background-repeat: no-repeat;
-                        background-position: center;
-                        background-size: 40%;
-                        opacity: 0.05;
-                        z-index: 0;
-                        pointer-events: none;
-                    }
-                `;
-            }
+            watermarkStyle.textContent = `
+                .letterhead::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image: url('${companyLogoUrl}');
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: 40%;
+                    opacity: 0.05;
+                    z-index: 0;
+                    pointer-events: none;
+                }
+            `;
             
             // Update the printable container
             const printableContainer = document.getElementById('printable-letterhead');
