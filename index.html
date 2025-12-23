@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Letterhead Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a7a9a 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .letterhead-preview {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #1a5f7a;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+            margin-right: 10px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #1a5f7a;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .toggle-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2a7a9a;
+            box-shadow: 0 0 0 2px rgba(42, 122, 154, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .logo-upload-container {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .logo-preview {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        .logo-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #1a5f7a;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .logo-upload-btn:hover {
+            background-color: #13495e;
+        }
+        
+        #logoFile {
+            display: none;
+        }
+        
+        .preview-container {
+            flex-grow: 1;
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .letterhead {
+            width: 21cm;
+            min-height: 29.7cm;
+            background-color: white;
+            margin: 0 auto;
+            padding: 2.5cm 2cm;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .letterhead-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .letterhead-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1a5f7a;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .company-logo {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+        
+        .company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .company-name-container {
+            flex: 1;
+        }
+        
+        .company-name-arabic {
+            font-size: 2rem;
+            color: #1a5f7a;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        .company-name-english {
+            font-size: 1.8rem;
+            color: #2a7a9a;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .company-tagline {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+        }
+        
+        .letterhead-body {
+            flex: 1;
+            margin-top: 30px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        .field-container {
+            margin-bottom: 15px;
+        }
+        
+        .field-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .field-row .field-container {
+            flex: 1;
+        }
+        
+        .field-label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+        
+        .field-value {
+            padding-left: 5px;
+        }
+        
+        .letterhead-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #1a5f7a;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #13495e;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border-left: 4px solid #1a5f7a;
+        }
+        
+        .instructions h3 {
+            color: #1a5f7a;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #printable-letterhead {
+            display: none;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            #printable-letterhead, #printable-letterhead * {
+                visibility: visible;
+            }
+            
+            #printable-letterhead {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            
+            .letterhead {
+                box-shadow: none !important;
+                margin: 0 auto !important;
+                padding: 2.5cm 2cm !important;
+                width: 21cm !important;
+                min-height: 29.7cm !important;
+                position: relative !important;
+            }
+            
+            .button-group, .controls, header, .instructions, .no-print {
+                display: none !important;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .letterhead {
+                transform: scale(0.85);
+                transform-origin: top center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .letterhead {
+                transform: scale(0.7);
+            }
+            
+            .button-group {
+                justify-content: center;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .letterhead-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .company-logo {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .company-name-arabic {
+                font-size: 1.7rem;
+            }
+            
+            .company-name-english {
+                font-size: 1.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Company Letterhead Generator</h1>
+            <p>Create Custom Professional Letterhead for Any Company</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="controls">
+                <h2 class="section-title">Company Details</h2>
+                
+                <div class="logo-upload-container">
+                    <div class="logo-preview" id="logoPreview">
+                        <img src="https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg" alt="Company Logo">
+                    </div>
+                    <div>
+                        <label for="logoFile" class="logo-upload-btn">
+                            <i class="fas fa-upload"></i> Upload Company Logo
+                        </label>
+                        <input type="file" id="logoFile" accept="image/*">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Recommended size: 300x300 pixels</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyNameAr">Company Name (Arabic)</label>
+                    <input type="text" id="companyNameAr" placeholder="اسم الشركة" value="دائرة الضيافة">
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyNameEn">Company Name (English)</label>
+                    <input type="text" id="companyNameEn" placeholder="Company Name" value="Dairat Al Diyaafah">
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyTagline">Company Tagline</label>
+                    <input type="text" id="companyTagline" placeholder="Company slogan or tagline" value="Hospitality Excellence Since 2010">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyAddress">Company Address</label>
+                        <input type="text" id="companyAddress" placeholder="Company address" value="123 Hospitality Street, Riyadh, Saudi Arabia">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyPhone">Phone Number</label>
+                        <input type="text" id="companyPhone" placeholder="Phone number" value="+966 11 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyEmail">Email Address</label>
+                        <input type="email" id="companyEmail" placeholder="Email address" value="info@dairataldiyaafah.com">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyWebsite">Website (Optional)</label>
+                        <input type="text" id="companyWebsite" placeholder="Website URL" value="www.dairataldiyaafah.com">
+                    </div>
+                </div>
+                
+                <h2 class="section-title" style="margin-top: 30px;">Letter Content</h2>
+                
+                <div class="toggle-container">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="toggleRecipient" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <label for="toggleRecipient" class="toggle-label">Include Recipient</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipientNameAr">Recipient Name (Arabic)</label>
+                        <input type="text" id="recipientNameAr" placeholder="اسم المستلم">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientNameEn">Recipient Name (English)</label>
+                        <input type="text" id="recipientNameEn" placeholder="Recipient Name">
+                    </div>
+                </div>
+                
+                <div class="toggle-container">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="toggleDate" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <label for="toggleDate" class="toggle-label">Include Date</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="letterDate">Date</label>
+                    <input type="date" id="letterDate" value="">
+                </div>
+                
+                <div class="toggle-container">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="toggleSubject" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <label for="toggleSubject" class="toggle-label">Include Subject</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="letterSubjectAr">Subject (Arabic)</label>
+                        <input type="text" id="letterSubjectAr" placeholder="موضوع الرسالة">
+                    </div>
+                    <div class="form-group">
+                        <label for="letterSubjectEn">Subject (English)</label>
+                        <input type="text" id="letterSubjectEn" placeholder="Letter Subject">
+                    </div>
+                </div>
+                
+                <div class="toggle-container">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="toggleContent" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <label for="toggleContent" class="toggle-label">Include Letter Content</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="letterContentAr">Letter Content (Arabic)</label>
+                        <textarea id="letterContentAr" placeholder="محتوى الرسالة باللغة العربية">السيد/ السيدة المحترم/ المحترمة،
+
+نحن نؤكد لكم استلام استفساركم وسنقوم بالرد خلال 3-5 أيام عمل.
+
+نقدر اهتمامكم بشركتنا ونتطلع لخدمة احتياجاتكم.
+
+بكل الاحترام،</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="letterContentEn">Letter Content (English)</label>
+                        <textarea id="letterContentEn" placeholder="Letter content in English">Dear Sir/Madam,
+
+This letter is to inform you that we have received your inquiry and will respond within 3-5 business days.
+
+We appreciate your interest in our company and look forward to serving your needs.
+
+Sincerely,</textarea>
+                    </div>
+                </div>
+                
+                <div class="toggle-container">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="toggleSignatory" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <label for="toggleSignatory" class="toggle-label">Include Signatory</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signatoryNameAr">Signatory Name (Arabic)</label>
+                        <input type="text" id="signatoryNameAr" placeholder="اسم الموقع" value="المدير">
+                    </div>
+                    <div class="form-group">
+                        <label for="signatoryNameEn">Signatory Name (English)</label>
+                        <input type="text" id="signatoryNameEn" placeholder="Signatory Name" value="Manager">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signatoryTitleAr">Signatory Title (Arabic)</label>
+                        <input type="text" id="signatoryTitleAr" placeholder="المنصب" value="الإدارة العامة">
+                    </div>
+                    <div class="form-group">
+                        <label for="signatoryTitleEn">Signatory Title (English)</label>
+                        <input type="text" id="signatoryTitleEn" placeholder="Signatory Title" value="General Management">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="updatePreview">
+                        <i class="fas fa-sync-alt"></i> Update Preview
+                    </button>
+                    <button class="btn btn-secondary" id="savePdf">
+                        <i class="fas fa-file-pdf"></i> Generate PDF
+                    </button>
+                </div>
+                
+                <div class="instructions">
+                    <h3>How to Use</h3>
+                    <ul>
+                        <li>Upload your company logo (click the upload button)</li>
+                        <li>Fill in your company details (name, address, phone, email)</li>
+                        <li>Use toggle switches to include/exclude sections from the letterhead</li>
+                        <li>Fill in both Arabic and English fields as needed</li>
+                        <li>Click "Update Preview" to see changes</li>
+                        <li>Use "Generate PDF" to create a PDF file</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="letterhead-preview">
+                <h2 class="section-title">Letterhead Preview (A4 Size)</h2>
+                <p>This preview shows how the letterhead will look when printed. The company logo is displayed beside the company name.</p>
+                
+                <div class="preview-container">
+                    <div class="letterhead" id="letterheadPreview">
+                        <div class="letterhead-content">
+                            <div class="letterhead-header">
+                                <div class="company-logo">
+                                    <img src="https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg" alt="Company Logo" id="previewLogo">
+                                </div>
+                                <div class="company-name-container">
+                                    <div class="company-name-arabic" id="previewCompanyNameAr">دائرة الضيافة</div>
+                                    <div class="company-name-english" id="previewCompanyNameEn">Dairat Al Diyaafah</div>
+                                    <div class="company-tagline" id="previewTagline">Hospitality Excellence Since 2010</div>
+                                </div>
+                            </div>
+                            
+                            <div class="letterhead-body">
+                                <div id="previewRecipient" class="field-container">
+                                    <div class="field-label">To / إلى:</div>
+                                    <div class="field-value">[Recipient Name]</div>
+                                </div>
+                                
+                                <div id="previewDate" class="field-container">
+                                    <div class="field-label">Date / التاريخ:</div>
+                                    <div class="field-value">[Date]</div>
+                                </div>
+                                
+                                <div id="previewSubject" class="field-container">
+                                    <div class="field-label">Subject / الموضوع:</div>
+                                    <div class="field-value">[Letter Subject]</div>
+                                </div>
+                                
+                                <div id="previewContent" class="field-container">
+                                    <div class="field-label">Letter Content / محتوى الرسالة:</div>
+                                    <div class="field-value">[Letter content will appear here]</div>
+                                </div>
+                                
+                                <div id="previewSignatory" class="field-container" style="margin-top: 60px;">
+                                    <div class="field-label">Sincerely / بكل الاحترام,</div>
+                                    <div class="field-value"><strong>[Signatory Name]</strong></div>
+                                    <div class="field-value">[Signatory Title]</div>
+                                </div>
+                            </div>
+                            
+                            <div class="letterhead-footer">
+                                <div class="footer-row">
+                                    <div id="previewAddress">
+                                        <strong>Address / العنوان:</strong> 123 Hospitality Street, Riyadh, Saudi Arabia
+                                    </div>
+                                    <div id="previewPhone">
+                                        <strong>Phone / الهاتف:</strong> +966 11 123 4567
+                                    </div>
+                                    <div id="previewEmail">
+                                        <strong>Email / البريد الإلكتروني:</strong> info@dairataldiyaafah.com
+                                    </div>
+                                    <div id="previewWebsite" class="hidden">
+                                        <strong>Website / الموقع:</strong> www.dairataldiyaafah.com
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="printable-letterhead"></div>
+
+    <script>
+        // Set today's date as default
+        const today = new Date();
+        const formattedDate = today.toISOString().split('T')[0];
+        document.getElementById('letterDate').value = formattedDate;
+        
+        // Store company logo
+        let companyLogoUrl = 'https://6949d89d30e1aa8ca4b7ef56.imgix.net/825893fb-c206-4009-b425-4b77cdb40004.jpeg';
+        
+        // Handle logo upload
+        document.getElementById('logoFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    companyLogoUrl = e.target.result;
+                    document.getElementById('previewLogo').src = companyLogoUrl;
+                    updatePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Store toggle states
+        const toggleStates = {
+            recipient: true,
+            date: true,
+            subject: true,
+            content: true,
+            signatory: true
+        };
+        
+        // Update preview function
+        function updatePreview() {
+            console.log("Updating preview...");
+            
+            // Get company details
+            const companyNameAr = document.getElementById('companyNameAr').value || '';
+            const companyNameEn = document.getElementById('companyNameEn').value || '';
+            const companyTagline = document.getElementById('companyTagline').value || '';
+            const companyAddress = document.getElementById('companyAddress').value || '';
+            const companyPhone = document.getElementById('companyPhone').value || '';
+            const companyEmail = document.getElementById('companyEmail').value || '';
+            const companyWebsite = document.getElementById('companyWebsite').value || '';
+            
+            // Update company details in preview
+            document.getElementById('previewCompanyNameAr').textContent = companyNameAr || '[Company Name Arabic]';
+            document.getElementById('previewCompanyNameEn').textContent = companyNameEn || '[Company Name English]';
+            document.getElementById('previewTagline').textContent = companyTagline || '[Company Tagline]';
+            document.getElementById('previewLogo').src = companyLogoUrl;
+            
+            // Update footer details
+            document.getElementById('previewAddress').innerHTML = `<strong>Address / العنوان:</strong> ${companyAddress || '[Company Address]'}`;
+            document.getElementById('previewPhone').innerHTML = `<strong>Phone / الهاتف:</strong> ${companyPhone || '[Phone Number]'}`;
+            document.getElementById('previewEmail').innerHTML = `<strong>Email / البريد الإلكتروني:</strong> ${companyEmail || '[Email Address]'}`;
+            
+            const websiteElement = document.getElementById('previewWebsite');
+            if (companyWebsite) {
+                websiteElement.classList.remove('hidden');
+                websiteElement.innerHTML = `<strong>Website / الموقع:</strong> ${companyWebsite}`;
+            } else {
+                websiteElement.classList.add('hidden');
+            }
+            
+            // Get toggle states
+            toggleStates.recipient = document.getElementById('toggleRecipient').checked;
+            toggleStates.date = document.getElementById('toggleDate').checked;
+            toggleStates.subject = document.getElementById('toggleSubject').checked;
+            toggleStates.content = document.getElementById('toggleContent').checked;
+            toggleStates.signatory = document.getElementById('toggleSignatory').checked;
+            
+            // Get letter content values
+            const recipientAr = document.getElementById('recipientNameAr').value || '';
+            const recipientEn = document.getElementById('recipientNameEn').value || '';
+            const date = document.getElementById('letterDate').value 
+                ? new Date(document.getElementById('letterDate').value).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }) 
+                : '';
+            const subjectAr = document.getElementById('letterSubjectAr').value || '';
+            const subjectEn = document.getElementById('letterSubjectEn').value || '';
+            const contentAr = document.getElementById('letterContentAr').value || '';
+            const contentEn = document.getElementById('letterContentEn').value || '';
+            const signatoryNameAr = document.getElementById('signatoryNameAr').value || '';
+            const signatoryNameEn = document.getElementById('signatoryNameEn').value || '';
+            const signatoryTitleAr = document.getElementById('signatoryTitleAr').value || '';
+            const signatoryTitleEn = document.getElementById('signatoryTitleEn').value || '';
+            
+            // Update recipient section
+            const recipientContainer = document.getElementById('previewRecipient');
+            if (toggleStates.recipient && (recipientAr || recipientEn)) {
+                recipientContainer.classList.remove('hidden');
+                const recipientText = [];
+                if (recipientAr) recipientText.push(recipientAr);
+                if (recipientEn) recipientText.push(recipientEn);
+                document.querySelector('#previewRecipient .field-value').textContent = recipientText.join(' / ');
+            } else {
+                recipientContainer.classList.add('hidden');
+            }
+            
+            // Update date section
+            const dateContainer = document.getElementById('previewDate');
+            if (toggleStates.date && date) {
+                dateContainer.classList.remove('hidden');
+                document.querySelector('#previewDate .field-value').textContent = date;
+            } else {
+                dateContainer.classList.add('hidden');
+            }
+            
+            // Update subject section
+            const subjectContainer = document.getElementById('previewSubject');
+            if (toggleStates.subject && (subjectAr || subjectEn)) {
+                subjectContainer.classList.remove('hidden');
+                const subjectText = [];
+                if (subjectAr) subjectText.push(subjectAr);
+                if (subjectEn) subjectText.push(subjectEn);
+                document.querySelector('#previewSubject .field-value').textContent = subjectText.join(' / ');
+            } else {
+                subjectContainer.classList.add('hidden');
+            }
+            
+            // Update content section
+            const contentContainer = document.getElementById('previewContent');
+            if (toggleStates.content && (contentAr || contentEn)) {
+                contentContainer.classList.remove('hidden');
+                let contentText = '';
+                if (contentAr && contentEn) {
+                    contentText = `<div dir="rtl" style="text-align: right; margin-bottom: 20px;">${contentAr.replace(/\n/g, '<br>')}</div><div>${contentEn.replace(/\n/g, '<br>')}</div>`;
+                } else if (contentAr) {
+                    contentText = `<div dir="rtl" style="text-align: right;">${contentAr.replace(/\n/g, '<br>')}</div>`;
+                } else if (contentEn) {
+                    contentText = `<div>${contentEn.replace(/\n/g, '<br>')}</div>`;
+                }
+                document.querySelector('#previewContent .field-value').innerHTML = contentText;
+            } else {
+                contentContainer.classList.add('hidden');
+            }
+            
+            // Update signatory section
+            const signatoryContainer = document.getElementById('previewSignatory');
+            if (toggleStates.signatory && (signatoryNameAr || signatoryNameEn || signatoryTitleAr || signatoryTitleEn)) {
+                signatoryContainer.classList.remove('hidden');
+                
+                const signatoryNameText = [];
+                if (signatoryNameAr) signatoryNameText.push(signatoryNameAr);
+                if (signatoryNameEn) signatoryNameText.push(signatoryNameEn);
+                
+                const signatoryTitleText = [];
+                if (signatoryTitleAr) signatoryTitleText.push(signatoryTitleAr);
+                if (signatoryTitleEn) signatoryTitleText.push(signatoryTitleEn);
+                
+                const nameElement = document.querySelector('#previewSignatory .field-value:nth-of-type(1)');
+                const titleElement = document.querySelector('#previewSignatory .field-value:nth-of-type(2)');
+                
+                if (nameElement) nameElement.innerHTML = `<strong>${signatoryNameText.join(' / ')}</strong>`;
+                if (titleElement) titleElement.textContent = signatoryTitleText.join(' / ');
+            } else {
+                signatoryContainer.classList.add('hidden');
+            }
+            
+            console.log("Preview updated successfully");
+            
+            // Also update the printable version
+            updatePrintableVersion();
+        }
+        
+        // Create printable version that exactly matches preview
+        function updatePrintableVersion() {
+            console.log("Updating printable version...");
+            
+            // Get the current preview content
+            const previewElement = document.getElementById('letterheadPreview');
+            
+            // Create a deep clone of the preview
+            const clone = previewElement.cloneNode(true);
+            
+            // Apply print-specific styles to the clone
+            clone.style.boxShadow = 'none';
+            clone.style.margin = '0 auto';
+            clone.style.width = '21cm';
+            clone.style.minHeight = '29.7cm';
+            clone.style.padding = '2.5cm 2cm';
+            clone.style.position = 'relative';
+            
+            // Add watermark style for the logo (as background watermark)
+            const watermarkStyle = document.createElement('style');
+            watermarkStyle.textContent = `
+                .letterhead::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image: url('${companyLogoUrl}');
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: 40%;
+                    opacity: 0.05;
+                    z-index: 0;
+                    pointer-events: none;
+                }
+            `;
+            
+            // Update the printable container
+            const printableContainer = document.getElementById('printable-letterhead');
+            printableContainer.innerHTML = '';
+            printableContainer.appendChild(watermarkStyle);
+            printableContainer.appendChild(clone);
+            
+            console.log("Printable version updated");
+        }
+        
+        // Generate PDF function
+        function generatePDF() {
+            console.log("Generating PDF...");
+            
+            // Update preview and printable version first
+            updatePreview();
+            
+            // Get the printable content
+            const printableContent = document.getElementById('printable-letterhead').innerHTML;
+            
+            // Create a new window with proper print styling
+            const printWindow = window.open('', '_blank');
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Company Letterhead</title>
+                    <style>
+                        @page {
+                            size: A4;
+                            margin: 2.5cm 2cm;
+                        }
+                        body {
+                            margin: 0;
+                            padding: 0;
+                            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                            background: white;
+                        }
+                        .letterhead {
+                            width: 21cm;
+                            min-height: 29.7cm;
+                            background-color: white;
+                            margin: 0 auto;
+                            padding: 2.5cm 2cm;
+                            position: relative;
+                            overflow: hidden;
+                            box-sizing: border-box;
+                        }
+                        .letterhead-content {
+                            position: relative;
+                            z-index: 1;
+                            height: 100%;
+                            display: flex;
+                            flex-direction: column;
+                        }
+                        .letterhead-header {
+                            margin-bottom: 30px;
+                            padding-bottom: 15px;
+                            border-bottom: 2px solid #1a5f7a;
+                            display: flex;
+                            align-items: center;
+                            gap: 20px;
+                        }
+                        .company-logo {
+                            width: 100px;
+                            height: 100px;
+                            flex-shrink: 0;
+                        }
+                        .company-logo img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: contain;
+                        }
+                        .company-name-container {
+                            flex: 1;
+                        }
+                        .company-name-arabic {
+                            font-size: 2rem;
+                            color: #1a5f7a;
+                            font-weight: bold;
+                            margin-bottom: 5px;
+                            font-family: 'Segoe UI', Arial, sans-serif;
+                        }
+                        .company-name-english {
+                            font-size: 1.8rem;
+                            color: #2a7a9a;
+                            font-weight: 600;
+                            margin-bottom: 5px;
+                        }
+                        .company-tagline {
+                            color: #666;
+                            font-size: 1rem;
+                            font-style: italic;
+                        }
+                        .letterhead-body {
+                            flex: 1;
+                            margin-top: 30px;
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                        }
+                        .field-container {
+                            margin-bottom: 15px;
+                        }
+                        .field-label {
+                            font-weight: 600;
+                            color: #444;
+                            margin-bottom: 5px;
+                        }
+                        .field-value {
+                            padding-left: 5px;
+                        }
+                        .letterhead-footer {
+                            margin-top: auto;
+                            padding-top: 20px;
+                            border-top: 1px solid #ddd;
+                            font-size: 0.9rem;
+                            color: #666;
+                        }
+                        .footer-row {
+                            display: flex;
+                            justify-content: space-between;
+                            flex-wrap: wrap;
+                            gap: 15px;
+                        }
+                        .hidden {
+                            display: none !important;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${printableContent}
+                    <script>
+                        window.onload = function() {
+                            // Give it a moment to render
+                            setTimeout(function() {
+                                window.print();
+                                // Close after printing
+                                setTimeout(function() {
+                                    window.close();
+                                }, 1000);
+                            }, 500);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Event listeners
+        document.getElementById('updatePreview').addEventListener('click', function(e) {
+            e.preventDefault();
+            updatePreview();
+        });
+        
+        document.getElementById('savePdf').addEventListener('click', function(e) {
+            e.preventDefault();
+            generatePDF();
+        });
+        
+        // Update preview when company details change
+        const companyInputIds = [
+            'companyNameAr', 'companyNameEn', 'companyTagline', 
+            'companyAddress', 'companyPhone', 'companyEmail', 'companyWebsite'
+        ];
+        
+        companyInputIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', updatePreview);
+            }
+        });
+        
+        // Update preview when letter inputs change
+        const letterInputIds = [
+            'recipientNameAr', 'recipientNameEn', 'letterDate', 
+            'letterSubjectAr', 'letterSubjectEn', 'letterContentAr', 
+            'letterContentEn', 'signatoryNameAr', 'signatoryNameEn',
+            'signatoryTitleAr', 'signatoryTitleEn'
+        ];
+        
+        letterInputIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', updatePreview);
+            }
+        });
+        
+        // Update preview when toggles change
+        const toggleIds = ['toggleRecipient', 'toggleDate', 'toggleSubject', 'toggleContent', 'toggleSignatory'];
+        toggleIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('change', updatePreview);
+            }
+        });
+        
+        // Initialize preview on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            console.log("Page loaded and preview initialized");
+        });
+    </script>
+</body>
+</html>
